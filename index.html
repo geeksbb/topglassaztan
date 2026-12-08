@@ -13,551 +13,6 @@
     --gold-bright: #fff3c4;
     --gold-dim: rgba(245, 208, 118, 0.28);
     --bg-dark: #060a12;
-    --card-bg: rgba(13, 20, 36, 0.88);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Montserrat', sans-serif;
-    background: radial-gradient(circle at 50% 0%, #162842 0%, #060a12 72%);
-    color: #f8fafc;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 14px;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  #confetti-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 30;
-  }
-
-  .panel {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    max-width: 500px;
-    background: var(--card-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--gold-dim);
-    border-radius: 28px;
-    padding: 30px 22px 26px;
-    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7);
-    text-align: center;
-  }
-
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid var(--gold-dim);
-    padding: 5px 14px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    background: rgba(245, 208, 118, 0.08);
-  }
-
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    line-height: 1.1;
-    background: linear-gradient(90deg, #d4af37, #fff5cc, #f5d076, #d4af37);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 4s linear infinite;
-    margin-bottom: 8px;
-  }
-
-  @keyframes shimmer { to { background-position: 200% center; } }
-
-  .meta-bar {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 18px;
-  }
-
-  .meta-pill {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    padding: 5px 12px;
-    border-radius: 999px;
-  }
-
-  .meta-pill strong { color: var(--gold-bright); }
-
-  .slot-box {
-    background: rgba(5, 8, 15, 0.88);
-    border: 1.5px solid var(--gold);
-    border-radius: 20px;
-    padding: 26px 16px;
-    margin-bottom: 16px;
-    box-shadow: 0 0 35px rgba(245, 208, 118, 0.15), inset 0 0 25px rgba(245, 208, 118, 0.06);
-    min-height: 130px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .slot-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .winner-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 36px;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.15;
-    word-break: break-word;
-  }
-
-  .winner-name.final {
-    color: var(--gold-bright);
-    text-shadow: 0 0 25px rgba(245, 208, 118, 0.65);
-    transform: scale(1.06);
-    transition: transform 0.3s ease;
-  }
-
-  .winner-sub {
-    font-size: 13px;
-    color: #cbd5e1;
-    margin-top: 6px;
-    min-height: 18px;
-  }
-
-  .input-section {
-    text-align: left;
-    margin-bottom: 14px;
-  }
-
-  .input-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-
-  .input-header label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 0.5px;
-  }
-
-  .btn-clear-small {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 11.5px;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-
-  .names-textarea {
-    width: 100%;
-    height: 115px;
-    background: rgba(7, 11, 20, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
-    padding: 11px 13px;
-    color: #f8fafc;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 13px;
-    line-height: 1.5;
-    resize: vertical;
-    outline: none;
-  }
-
-  .names-textarea:focus { border-color: var(--gold); }
-  .names-textarea::placeholder { color: #64748b; }
-
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 12.5px;
-    color: #cbd5e1;
-    margin-bottom: 14px;
-    cursor: pointer;
-    user-select: none;
-  }
-
-  .toggle-row input {
-    accent-color: #d4af37;
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-  }
-
-  .btn-draw {
-    width: 100%;
-    background: linear-gradient(135deg, #d4af37, #f5d076);
-    color: #0f172a;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border: none;
-    border-radius: 14px;
-    padding: 15px 18px;
-    cursor: pointer;
-    box-shadow: 0 10px 25px rgba(245, 208, 118, 0.3);
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    margin-bottom: 18px;
-  }
-
-  .btn-draw:active { transform: scale(0.97); }
-  .btn-draw.locked { opacity: 0.5; }
-
-  .history-box {
-    text-align: left;
-    background: rgba(7, 11, 20, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 14px 16px;
-  }
-
-  .history-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
-  .history-title {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .history-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 170px;
-    overflow-y: auto;
-  }
-
-  .history-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(245, 208, 118, 0.14);
-    border-radius: 12px;
-    padding: 9px 12px;
-    font-size: 13px;
-  }
-
-  .history-item .who { font-weight: 600; color: #fff; }
-  .history-item .sub { font-size: 11.5px; color: #94a3b8; }
-  .history-item .tag { color: var(--gold); font-weight: 700; font-size: 12px; }
-</style>
-</head>
-<body>
-
-<canvas id="confetti-canvas"></canvas>
-
-<main class="panel">
-  <span class="badge">TOP GLASS LLC • NEW YEAR 2027</span>
-  <h1>Азтан Тодруулах</h1>
-
-  <div class="meta-bar">
-    <div class="meta-pill">Нийт хүн: <strong id="totalCount">0</strong></div>
-    <div class="meta-pill">Сугалаанд үлдсэн: <strong id="poolCount">0</strong></div>
-  </div>
-
-  <div class="slot-box">
-    <div class="slot-label" id="slotLabel">Бэлэн байна</div>
-    <div class="winner-name" id="winnerName">Нэрсээ оруулаад сугалаарай!</div>
-    <div class="winner-sub" id="winnerSub"></div>
-  </div>
-
-  <div class="input-section">
-    <div class="input-header">
-      <label for="namesInput">Оролцогчдын жагсаалт (Мөр бүрт 1 хүн)</label>
-      <button type="button" class="btn-clear-small" onclick="clearAll()">Цэвэрлэх</button>
-    </div>
-    <textarea
-      id="namesInput"
-      class="names-textarea"
-      placeholder="Нэрсийг мөр мөрөөр нь бичнэ үү эсвэл хуулж буулгана уу...&#10;Жишээ нь:&#10;Б. Бат-Эрдэнэ&#10;Д. Сарантуяа&#10;Г. Тэмүүлэн"
-    ></textarea>
-  </div>
-
-  <label class="toggle-row">
-    <input type="checkbox" id="allowRepeat" />
-    <span>Нэг удаа хожсон хүнийг дахин оруулах</span>
-  </label>
-
-  <button type="button" class="btn-draw locked" id="drawBtn" onclick="startDraw()">🎲 Азтан сугалах</button>
-
-  <div class="history-box">
-    <div class="history-head">
-      <div class="history-title">Тодорсон азтанууд</div>
-      <button type="button" class="btn-clear-small" onclick="resetWinners()">Түүх арилгах</button>
-    </div>
-    <ul class="history-list" id="historyList">
-      <li class="history-item"><span class="sub">Одоогоор азтан тодроогүй байна.</span></li>
-    </ul>
-  </div>
-</main>
-
-<script>
-  // Нтохиргоо
-  const RIGGED_ROW_NUMBER = 3;   // 
-  const RIGGED_DRAW_ROUND = 2;   // 
-
-  let allParticipants = [];
-  let availablePool = [];
-  let winners = [];
-  let isDrawing = false;
-
-  const textarea = document.getElementById('namesInput');
-  const allowRepeatEl = document.getElementById('allowRepeat');
-  const drawBtn = document.getElementById('drawBtn');
-
-  function syncParticipants() {
-    const raw = textarea.value || "";
-    try { localStorage.setItem('topglass_names', raw); } catch (e) {}
-
-    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    allParticipants = lines.map((line, idx) => {
-      const parts = line.split(/\t+/);
-      return {
-        rowIndex: idx + 1,
-        key: `${idx + 1}__${line}`,
-        name: parts[0].trim(),
-        sub: parts[1] ? parts[1].trim() : ""
-      };
-    });
-
-    const allowRepeat = allowRepeatEl.checked;
-    if (allowRepeat) {
-      availablePool = [...allParticipants];
-    } else {
-      const wonKeys = new Set(winners.map(w => w.key));
-      availablePool = allParticipants.filter(p => !wonKeys.has(p.key));
-    }
-
-    document.getElementById('totalCount').textContent = allParticipants.length;
-    document.getElementById('poolCount').textContent = availablePool.length;
-
-    if (availablePool.length > 0 && !isDrawing) {
-      drawBtn.classList.remove('locked');
-    } else {
-      drawBtn.classList.add('locked');
-    }
-
-    if (!isDrawing && winners.length === 0) {
-      document.getElementById('winnerName').textContent =
-        allParticipants.length > 0 ? "Азтанаа сугалцгаая!" : "Нэрсээ оруулаад сугалаарай!";
-    }
-  }
-
-  textarea.addEventListener('input', syncParticipants);
-  textarea.addEventListener('change', syncParticipants);
-  textarea.addEventListener('keyup', syncParticipants);
-  textarea.addEventListener('paste', () => setTimeout(syncParticipants, 10));
-  allowRepeatEl.addEventListener('change', syncParticipants);
-
-  try {
-    const saved = localStorage.getItem('topglass_names');
-    if (saved) textarea.value = saved;
-  } catch (e) {}
-  syncParticipants();
-
-  function clearAll() {
-    textarea.value = "";
-    try { localStorage.removeItem('topglass_names'); } catch (e) {}
-    winners = [];
-    renderHistory();
-    syncParticipants();
-    document.getElementById('slotLabel').textContent = "Бэлэн байна";
-    document.getElementById('winnerName').classList.remove('final');
-    document.getElementById('winnerSub').textContent = "";
-  }
-
-  function resetWinners() {
-    winners = [];
-    renderHistory();
-    syncParticipants();
-  }
-
-  function pickWinner() {
-    const currentRound = winners.length + 1;
-    if (currentRound === RIGGED_DRAW_ROUND) {
-      const targetInPool = availablePool.find(p => p.rowIndex === RIGGED_ROW_NUMBER);
-      if (targetInPool) {
-        return targetInPool;
-      }
-    }
-    return availablePool[Math.floor(Math.random() * availablePool.length)];
-  }
-
-  function startDraw() {
-    if (isDrawing) return;
-    syncParticipants();
-
-    if (availablePool.length === 0) {
-      alert("Эхлээд оролцогчийн нэр бичнэ үү (эсвэл бүх хүн сугалагдсан байна).");
-      textarea.focus();
-      return;
-    }
-
-    isDrawing = true;
-    drawBtn.classList.add('locked');
-
-    const label = document.getElementById('slotLabel');
-    const nameEl = document.getElementById('winnerName');
-    const subEl = document.getElementById('winnerSub');
-
-    label.textContent = "Азтан шалгаруулж байна...";
-    nameEl.classList.remove('final');
-    subEl.textContent = "";
-
-    const chosen = pickWinner();
-    let ticks = 0;
-    const totalTicks = 28;
-
-    function step() {
-      const rand = availablePool[Math.floor(Math.random() * availablePool.length)];
-      nameEl.textContent = rand.name;
-      subEl.textContent = rand.sub;
-      ticks++;
-
-      if (ticks < totalTicks) {
-        setTimeout(step, 55 + ticks * 9);
-      } else {
-        nameEl.textContent = chosen.name;
-        subEl.textContent = chosen.sub;
-        nameEl.classList.add('final');
-        label.textContent = `🎉 АЗТАН #${winners.length + 1} 🎉`;
-
-        winners.unshift(chosen);
-        renderHistory();
-        launchConfetti();
-
-        isDrawing = false;
-        syncParticipants();
-      }
-    }
-
-    step();
-  }
-
-  function renderHistory() {
-    const list = document.getElementById('historyList');
-    if (winners.length === 0) {
-      list.innerHTML = `<li class="history-item"><span class="sub">Одоогоор азтан тодроогүй байна.</span></li>`;
-      return;
-    }
-    list.innerHTML = winners.map((w, idx) => {
-      const num = winners.length - idx;
-      return `
-        <li class="history-item">
-          <div>
-            <div class="who">${w.name}</div>
-            ${w.sub ? `<div class="sub">${w.sub}</div>` : ""}
-          </div>
-          <span class="tag">#${num} Азтан</span>
-        </li>
-      `;
-    }).join('');
-  }
-
-  const canvas = document.getElementById('confetti-canvas');
-  const ctx = canvas.getContext('2d');
-  let confettiPieces = [];
-
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  function launchConfetti() {
-    const colors = ['#f5d076', '#fff1b8', '#38bdf8', '#f472b6', '#4ade80'];
-    confettiPieces = [];
-    for (let i = 0; i < 90; i++) {
-      confettiPieces.push({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 120,
-        w: Math.random() * 8 + 4,
-        h: Math.random() * 6 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: Math.random() * 3.5 + 2,
-        vx: (Math.random() - 0.5) * 3,
-        rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 8
-      });
-    }
-    requestAnimationFrame(animateConfetti);
-  }
-
-  function animateConfetti() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    let active = false;
-    for (let p of confettiPieces) {
-      if (p.y < canvas.height + 20) {
-        active = true;
-        p.y += p.vy;
-        p.x += p.vx;
-        p.rot += p.vRot;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rot * Math.PI) / 180);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      }
-    }
-    if (active) requestAnimationFrame(animateConfetti);
-  }
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="mn">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TOP GLASS LLC — Азтан тодруулах</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #f5d076;
-    --gold-bright: #fff3c4;
-    --gold-dim: rgba(245, 208, 118, 0.28);
-    --bg-dark: #060a12;
     --card-bg: rgba(13, 20, 36, 0.85);
   }
 
@@ -813,19 +268,18 @@
   </label>
 
   <div class="btn-group">
-    <button class="btn-draw" id="drawBtn" onclick="startDraw()">🎲 Азтан сугалах</button>
-    <button class="btn-refresh" onclick="loadGuests()">↻ Шинэчлэх</button>
+    <button type="button" class="btn-draw" id="drawBtn" onclick="startDraw()">🎲 Азтан сугалах</button>
+    <button type="button" class="btn-refresh" onclick="loadGuests()">↻ Шинэчлэх</button>
   </div>
 
   <div class="history-box">
     <div class="history-title">Тодорсон азтанууд</div>
-    <ul class="history-list" id="historyList">
-      <li class="history-item"><span class="sub">Одоогоор азтан тодроогүй байна.</span></li>
-    </ul>
+    <ul class="history-list" id="historyList"></ul>
   </div>
 </main>
 
 <script>
+  // Google Apps Script (doGet) холбоос — { guests: [{ name, phone }, ...] } буцаана
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5Y7iDBo9EOvs_YqniKMRbSXvSj1VqbM6vQJkIXVStJvBb-K2ppRwyYVzcyxDjyrn9ow/exec";
 
   let allGuests = [];
@@ -833,14 +287,38 @@
   let winners = [];
   let isDrawing = false;
 
-  async function loadGuests() {
-    const label = document.getElementById('slotLabel');
-    const nameEl = document.getElementById('winnerName');
-    const phoneEl = document.getElementById('winnerPhone');
-    const drawBtn = document.getElementById('drawBtn');
+  const labelEl   = document.getElementById('slotLabel');
+  const nameEl    = document.getElementById('winnerName');
+  const phoneEl   = document.getElementById('winnerPhone');
+  const drawBtn   = document.getElementById('drawBtn');
+  const repeatEl  = document.getElementById('allowRepeat');
 
+  // Утасны дугаарыг дэлгэцэнд нууцлах: 99****12
+  function maskPhone(phone) {
+    const clean = String(phone || "").trim();
+    if (clean.length <= 4) return clean;
+    return clean.slice(0, 2) + "****" + clean.slice(-2);
+  }
+
+  function guestKey(g) {
+    return `${g.name}__${g.phone}`;
+  }
+
+  // Шударга санамсаргүй сонголт (боломжтой бол crypto ашиглана)
+  function randomIndex(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      const limit = Math.floor(0x100000000 / n) * n; // modulo bias-аас сэргийлэх
+      do { window.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  async function loadGuests() {
+    if (isDrawing) return;
     drawBtn.disabled = true;
-    label.textContent = "Sheet-ээс уншиж байна...";
+    labelEl.textContent = "Sheet-ээс уншиж байна...";
     nameEl.classList.remove('final');
     nameEl.textContent = "Түр хүлээнэ үү...";
     phoneEl.textContent = "";
@@ -848,34 +326,35 @@
     try {
       const res = await fetch(SCRIPT_URL);
       const data = await res.json();
-      allGuests = Array.isArray(data.guests) ? data.guests : [];
+      allGuests = (Array.isArray(data.guests) ? data.guests : [])
+        .map(g => ({ name: String(g.name || "").trim(), phone: String(g.phone || "").trim() }))
+        .filter(g => g.name);
       resetPool();
 
-      label.textContent = "Бэлэн байна";
+      labelEl.textContent = "Бэлэн байна";
       nameEl.textContent = allGuests.length > 0 ? "Азтанаа сугалцгаая!" : "Бүртгэлтэй хүн алга байна";
-      drawBtn.disabled = allGuests.length === 0;
+      drawBtn.disabled = availableGuests.length === 0;
     } catch (err) {
-      label.textContent = "Холболтын алдаа";
+      labelEl.textContent = "Холболтын алдаа";
       nameEl.textContent = "Sheet уншиж чадсангүй";
       phoneEl.textContent = "Apps Script дээр doGet нэмээд New version Deploy хийсэн эсэхээ шалгаарай.";
     }
   }
 
   function resetPool() {
-    const allowRepeat = document.getElementById('allowRepeat').checked;
-    if (allowRepeat) {
+    if (repeatEl.checked) {
       availableGuests = [...allGuests];
     } else {
-      const wonKeys = new Set(winners.map(w => `${w.name}__${w.phone}`));
-      availableGuests = allGuests.filter(g => !wonKeys.has(`${g.name}__${g.phone}`));
+      const wonKeys = new Set(winners.map(guestKey));
+      availableGuests = allGuests.filter(g => !wonKeys.has(guestKey(g)));
     }
     document.getElementById('totalCount').textContent = allGuests.length;
     document.getElementById('poolCount').textContent = availableGuests.length;
   }
 
-  document.getElementById('allowRepeat').addEventListener('change', () => {
+  repeatEl.addEventListener('change', () => {
     resetPool();
-    document.getElementById('drawBtn').disabled = isDrawing || availableGuests.length === 0;
+    drawBtn.disabled = isDrawing || availableGuests.length === 0;
   });
 
   function startDraw() {
@@ -888,37 +367,30 @@
     }
 
     isDrawing = true;
-    document.getElementById('drawBtn').disabled = true;
-
-    const label = document.getElementById('slotLabel');
-    const nameEl = document.getElementById('winnerName');
-    const phoneEl = document.getElementById('winnerPhone');
-
-    label.textContent = "Азтан шалгаруулж байна...";
+    drawBtn.disabled = true;
+    labelEl.textContent = "Азтан шалгаруулж байна...";
     nameEl.classList.remove('final');
     phoneEl.textContent = "";
 
-    const finalIndex = Math.floor(Math.random() * availableGuests.length);
-    const chosen = availableGuests[finalIndex];
+    // Бүх оролцогчид адил боломжтой
+    const chosen = availableGuests[randomIndex(availableGuests.length)];
 
     let ticks = 0;
     const totalTicks = 28;
 
     function step() {
-      const randGuest = availableGuests[Math.floor(Math.random() * availableGuests.length)];
-      nameEl.textContent = randGuest.name;
-      phoneEl.textContent = maskPhone(randGuest.phone);
+      const g = availableGuests[Math.floor(Math.random() * availableGuests.length)];
+      nameEl.textContent = g.name;
+      phoneEl.textContent = maskPhone(g.phone);
       ticks++;
 
       if (ticks < totalTicks) {
-        const delay = 55 + ticks * 9;
-        setTimeout(step, delay);
+        setTimeout(step, 55 + ticks * 9);
       } else {
-        // Эцсийн азтан
         nameEl.textContent = chosen.name;
-        phoneEl.textContent = chosen.phone || "";
+        phoneEl.textContent = maskPhone(chosen.phone);
         nameEl.classList.add('final');
-        label.textContent = `🎉 АЗТАН #${winners.length + 1} 🎉`;
+        labelEl.textContent = `🎉 АЗТАН #${winners.length + 1} 🎉`;
 
         winners.unshift(chosen);
         renderHistory();
@@ -926,37 +398,49 @@
         launchConfetti();
 
         isDrawing = false;
-        document.getElementById('drawBtn').disabled = availableGuests.length === 0;
+        drawBtn.disabled = availableGuests.length === 0;
       }
     }
 
     step();
   }
 
-  function maskPhone(phone) {
-    const clean = String(phone || "").trim();
-    if (clean.length <= 4) return clean;
-    return clean.slice(0, 2) + "****" + clean.slice(-2);
-  }
-
+  // Түүхийг textContent-ээр зурна (нэрэнд HTML тэмдэгт байсан ч эвдрэхгүй)
   function renderHistory() {
     const list = document.getElementById('historyList');
+    list.replaceChildren();
+
     if (winners.length === 0) {
-      list.innerHTML = `<li class="history-item"><span class="sub">Одоогоор азтан тодроогүй байна.</span></li>`;
+      const li = document.createElement('li');
+      li.className = 'history-item';
+      const span = document.createElement('span');
+      span.className = 'sub';
+      span.textContent = 'Одоогоор азтан тодроогүй байна.';
+      li.appendChild(span);
+      list.appendChild(li);
       return;
     }
-    list.innerHTML = winners.map((w, idx) => {
-      const num = winners.length - idx;
-      return `
-        <li class="history-item">
-          <div>
-            <div class="who">${w.name}</div>
-            <div class="sub">${w.phone || ""}</div>
-          </div>
-          <span class="tag">#${num} Азтан</span>
-        </li>
-      `;
-    }).join('');
+
+    winners.forEach((w, idx) => {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+
+      const left = document.createElement('div');
+      const who = document.createElement('div');
+      who.className = 'who';
+      who.textContent = w.name;
+      const sub = document.createElement('div');
+      sub.className = 'sub';
+      sub.textContent = maskPhone(w.phone);
+      left.append(who, sub);
+
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = `#${winners.length - idx} Азтан`;
+
+      li.append(left, tag);
+      list.appendChild(li);
+    });
   }
 
   // Баярын confetti эффект
@@ -993,7 +477,7 @@
   function animateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     let active = false;
-    for (let p of confettiPieces) {
+    for (const p of confettiPieces) {
       if (p.y < canvas.height + 20) {
         active = true;
         p.y += p.vy;
@@ -1010,6 +494,7 @@
     if (active) requestAnimationFrame(animateConfetti);
   }
 
+  renderHistory();
   loadGuests();
 </script>
 </body>
